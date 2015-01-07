@@ -10,7 +10,7 @@ But in plain english it goes like this:
 3. check /efs dir for boot.cpio.gz or recovery.cpio.gz (this is gzipped in contrast to the internal one!) and extract it to / with overwriting (cpio -i -u)
 4. regardless of #1 result extract internal lvm.cpio archive if it exists
 5. check for /etc/lvm.cpio**.gz** and extract it to / overwriting any existing files
-5.(**TODO for r5.2**) create a more generic interface to load /efs/initramfs/*.cpio.gz
+5. (**TODO for r5.2**) create a more generic interface to load /efs/initramfs/*.cpio.gz
 6. check for /stage1/extra.sh file and run it if it exists
 7. remove /stage1 dir and run /init
 

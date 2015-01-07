@@ -24,6 +24,8 @@ Similarly, creating recovery.cpio.gz will modify recovery ramdisk only.
 
 Avoid modifying both images at once - if something goes wrong, you won't be able to boot your phone. If only one image is modified, you can start the other one and remove the problematic archive.
 
+Original ramdisks are here: https://github.com/mkaluza/ste-ramdisk-vanir
+
 # Potential uses
 
 ## Booting on other versions of android

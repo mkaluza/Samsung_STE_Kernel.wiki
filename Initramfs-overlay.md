@@ -46,11 +46,19 @@ As this ramdisk is for 4.4, it probably won't work on older/other versions. But 
 
 Recovery should always boot as it is rom-independent, so if something goes wrong, you can try and fix it from there (or flash original kernel).
 
+## Booting other versions then KitKat
+
 ## F2FS
 
-It can be used to allow using f2fs for (probably) any paritition (remember to include f2fs module there!), but since there are _many_ things that can go wrong during and after conversion to f2fs, I won't describe the procedure in details here. If the description above doesn's spark any ideas in your head, you probably shouldn't touch f2fs as it'll bite you sooner than later.
+I won't cover how to format a partition as f2fs - that's already written on xda somewhere.  
+Just don't forget to check /sys/block/mmcblk0/device/preferred_erase_size and adjust -s accordingly (segment is 2MB in size) when creating the filesystem.
 
-If you try anyway, don't forget to check /sys/block/mmcblk0/device/preferred_erase_size and adjust -s accordingly (segment is 2MB in size).
+To make it work with this kernel you need to do two things:
+
+- copy /system/lib/f2fs.ko to /efs/common/overlay/modules/ (create the directory if it's missing)
+- put **complete** fstab.samsungjanice to /efs/common/overlay/ - it'll overwrite the default one. It should contain correct entries that mount your converted partitions as f2fs.
+
+To test things, try it first with /preload. If something fails, just delete /efs/common/overlay/fstab.samsungjanice and the system should boot. 
 
 ## LVM
 TODO

@@ -8,11 +8,23 @@ But in plain english it goes like this:
 1. check if we should boot android or recovery and select either boot.cpio or recovery.cpio internal image
 2. extract internal archive from #1 into /
 3. check /efs dir for boot.cpio.gz or recovery.cpio.gz (this is gzipped in contrast to the internal one!) and extract it to / with overwriting (cpio -i -u)
-4. regardless of #1 result extract internal lvm.cpio archive if it exists
-5. check for /etc/lvm.cpio**.gz** and extract it to / overwriting any existing files
-5. (**TODO for r5.2**) create a more generic interface to load /efs/initramfs/*.cpio.gz
-6. check for /stage1/extra.sh file and run it if it exists
-7. remove /stage1 dir and run /init
+4. save init.rc
+5. extract all archives found in /efs/common/ to / with overwrite
+6. restore init.rc (this is failsafe preventing bad init.rc in common from disabling both boot and recovery)
+7. extract all archives found in /efs/boot (or /efs/recovery) to / with overwrite
+8. save init.rc (it could be changed in #7
+9. copy all files from /efs/common/overlay to / with overwrite
+10. restore init.rc (this is failsafe preventing bad init.rc in common from disabling both boot and recovery)
+11. copy all files from /efs/boot/overlay (or /efs/recovery/overlay) to / with overwrite
+12. check for /stage1/extra.sh file and run it if it exists (it can be placed there using overlays)
+13. prepend this to init.rc:
+    ```
+    import /init.kernel.rc
+    import /init.overlay.rc
+    import /init.extra.rc
+    ```
+14. load all modules from /modules (they can be placed there using overlay
+15. remove /stage1, /modues and run /init
 
 ## Modifying initramfs
 
@@ -42,3 +54,4 @@ If you try anyway, don't forget to check /sys/block/mmcblk0/device/preferred_era
 
 ## LVM
 TODO
+

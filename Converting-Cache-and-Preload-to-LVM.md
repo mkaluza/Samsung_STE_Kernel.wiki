@@ -49,13 +49,13 @@ There's nothing we can do for the cat though... get another...
 
 ## Read those first
 
-(https://www.howtoforge.com/linux_lvm)
+https://www.howtoforge.com/linux_lvm
 
 Before anything else, read those and all the stuff those posts tell you to read:
 
-(http://forum.xda-developers.com/nexus-s/general/howto-combined-emulated-storage-nexus-s-t2848752)  
-(http://forum.xda-developers.com/nexus-s/general/howto-partitioning-nexus-s-using-lvm-t1656794)  
-(http://www.xda-developers.com/android/bypass-nexus-s-storage-restrictions/)  
+http://forum.xda-developers.com/nexus-s/general/howto-combined-emulated-storage-nexus-s-t2848752  
+http://forum.xda-developers.com/nexus-s/general/howto-partitioning-nexus-s-using-lvm-t1656794  
+http://www.xda-developers.com/android/bypass-nexus-s-storage-restrictions/  
 
 Great! Now read them again...
 

@@ -1,8 +1,20 @@
-# BIG FAT WARNING
+# BEWARE! [Here be dragons](http://en.m.wikipedia.org/wiki/Here_be_dragons)
 
 LVM in terms of Android is an advanced feature. In terms of custom roms it's an advanced and potentially dangerous feature.
 
 ## Potential problems with ROMs
+
+Regretably authors of custom roms, and especialy the ones adapting them to particular devices don't take into account that some might have a different vision of using or creating /preload and /cache partitions and they format or erase them happily without asking anyone's permission...
+
+### Updater-script
+
+Because of the above before flashing any new rom you must carefull read it's updater script in search for surprises like `mkfs.ext4 /dev/block/mmcblkp9` and correct/remove them before flashing it.
+
+### init*.rc scripts
+
+Of course immediately after flashing new rom you must flash this kernel (unless you modified its update script not to overwrite the kernel image). Otherwise the system won't see any LVM volumes after reboot.
+
+For now **LVM is not supported** on anything other than KitKat (that is requiring boot.cpio.gz overlay to work).
 
 ## Using other kernel
 

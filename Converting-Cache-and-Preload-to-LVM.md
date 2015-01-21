@@ -31,9 +31,11 @@ Download [lvm.cpio.gz](https://www.mediafire.com/folder/3oll7suwostyw/plugins) f
 
 Copy **/fstab.samsungjanice** to **/efs/common/overlay/** and edit it - comment out **/preload** and **/cache** lines
 
-Create **/efs/common/overlay/fstab.lvm** with the following line:
+Create **/efs/common/overlay/fstab.lvm** with the following line (that's a long line - copy it!):
 
-`/dev/vg00/cache  /cache  ext4  noatime,nosuid,nodev,journal_async_commit,discard,data=writeback wait`
+```
+/dev/vg00/cache     /cache     ext4      noatime,nosuid,nodev,journal_async_commit,discard,data=writeback    wait
+```
 
 Reboot into recovery. Recovery will complain about being unable to access /cache - that's ok.
 
@@ -45,7 +47,7 @@ Type `mount` or `df` and ensure that neither /preload or /cache are mounted
 
 Create physical volumes
 
-```
+```sh
 pvcreate /dev/block/mmcblk0p4
 pvcreate /dev/block/mmcblk0p9
 ```
@@ -56,7 +58,7 @@ Create volume group
 vgcreate -s 16M vg00 /dev/block/mmcblk0p4 /dev/block/mmcblk0p9
 ```
 
-Create logical volume for cache (400M should be fine for a start) and ext4 filesystem on it
+Create logical volume for cache (400M should be fine for a start) and ext4 filesystem on it (attention - lines below are long and don't wrap on github, but if you copy/paste them, you'll be fine)
 
 
 	lvcreate -L 400M -n cache vg00

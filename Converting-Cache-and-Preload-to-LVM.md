@@ -1,4 +1,4 @@
-# BEWARE! [Here be dragons](http://en.m.wikipedia.org/wiki/Here_be_dragons)
+# BEWARE! [Here be dragons](http://en.wikipedia.org/wiki/Here_be_dragons)!
 
 LVM in terms of Android is an advanced feature. In terms of custom roms it's an advanced and potentially dangerous feature.
 
@@ -28,12 +28,11 @@ I do not recommend converting anything other than /preload and /cache to lvm. Th
 
 You have been warned...
 
-
 ## HELP!!!
 
-HELP! I did as you said I should not do and it's not booting! And it ate my cat!!!
+"HELP! I did as you said I should not do and it's not booting! And it ate my cat!!!"
 
-I can't help you fix it because there are many things that can go wrong (see warning above). But reverting all the changes is easy:
+I can't help you fix it because there are too many things that can go wrong (see warning above). But reverting all the changes is easy:
 
 1. Reboot into recovery (ignore any errors) and login with adb
 2. ensure that /efs is mounted by typing `mount` or `df`. if not, mount it `mount -t ext4 /dev/block/mmcblk0p7 /efs`
@@ -41,6 +40,8 @@ I can't help you fix it because there are many things that can go wrong (see war
 3. Reboot into recovery once more (from advanced options)
 4. Recreate /cache filesystem `mkfs.ext4 /dev/block/mmcblk0p4`
 5. Recreate /preload filesystem `mkfs.ext4 /dev/block/mmcblk0p9`
+
+If you also moved /system and/or /data (warned ya...), recreate ext4 there as well and optionally flash a new rom.
 
 There's nothing we can do for the cat though... get another...
 
@@ -87,8 +88,15 @@ Create logical volume for cache (400M should be fine for a start) and ext4 files
 	lvcreate -L 400M -n cache vg00
 	mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg01/cache
 	tune2fs -c 0 -i 0 -o nobarrier,discard /dev/vg00/cache
+	mount -t ext4 /dev/vg00/cache /cache
 
+And that's it - your /cache partition can now be up to 600M in size. Read about lvm to know how to resize it. This kernel doesn't support  ext4 online resize yet, so you need to `umount /cache` before calling resize2fs
 
+## Moving dalvik-cache to /cache
+
+Having an empty 600M partition is almost equally useless as having two empty 300M partitions, so let's make some use of it.
+
+TODO
 
 ### Transcript
 

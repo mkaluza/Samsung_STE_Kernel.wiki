@@ -57,7 +57,9 @@ http://forum.xda-developers.com/nexus-s/general/howto-combined-emulated-storage-
 http://forum.xda-developers.com/nexus-s/general/howto-partitioning-nexus-s-using-lvm-t1656794  
 http://www.xda-developers.com/android/bypass-nexus-s-storage-restrictions/  
 
-Great! Now read them again...
+Done? Great!
+
+Now read them again...
 
 ## Prerequisites
 

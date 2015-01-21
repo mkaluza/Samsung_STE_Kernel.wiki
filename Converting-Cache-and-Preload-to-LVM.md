@@ -32,9 +32,7 @@ Copy **/fstab.samsungjanice** to **/efs/common/overlay/** and edit it - comment 
 
 Create **/efs/common/overlay/fstab.lvm** with the following line:
 
-```
-/dev/vg00/cache                    /cache              ext4      noatime,nosuid,nodev,journal_async_commit,discard,data=writeback              wait
-```
+`/dev/vg00/cache  /cache  ext4  noatime,nosuid,nodev,journal_async_commit,discard,data=writeback wait`
 
 Reboot into recovery. Recovery will complain about being unable to access /cache - that's ok.
 
@@ -59,11 +57,11 @@ vgcreate -s 16M vg00 /dev/block/mmcblk0p4 /dev/block/mmcblk0p9
 
 Create logical volume for cache (400M should be fine for a start) and ext4 filesystem on it
 
-```
-lvcreate -L 400M -n cache vg00
-mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg01/cache
-tune2fs -c 0 -i 0 -o nobarrier,discard /dev/vg00/cache
-```
+
+	lvcreate -L 400M -n cache vg00
+	mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg01/cache
+	tune2fs -c 0 -i 0 -o nobarrier,discard /dev/vg00/cache
+
 
 
 ### Transcript

@@ -8,15 +8,26 @@ Regretably authors of custom roms, and especialy the ones adapting them to parti
 
 ### Updater-script
 
-Because of the above before flashing any new rom you must carefull read it's updater script in search for surprises like `mkfs.ext4 /dev/block/mmcblkp9` and correct/remove them before flashing it.
+Because of the above before flashing any new rom you must carefull read it's updater script in search for surprises like `mkfs.ext4 /dev/block/mmcblk0p9` and correct/remove them before flashing it.
 
 ### init*.rc scripts
 
 Of course immediately after flashing new rom you must flash this kernel (unless you modified its update script not to overwrite the kernel image). Otherwise the system won't see any LVM volumes after reboot.
 
+### Non KitKat roms
+
 For now **LVM is not supported** on anything other than KitKat (that is requiring boot.cpio.gz overlay to work).
 
 ## Using other kernel
+
+Unless you know what you're doing, you're basically stuck with my kernel. If you are a bit more tech-savvy, you can look into lvm.cpio.gz archive and include it with the kernel you want to use or reimplement it using init.d scripts - there's no magic in there actially. The LVM feature itsel is supported by any Android kernel, so it's only the scripts and the lvm binary you need to worry about.
+
+## Final warning
+
+I do not recommend converting anything other than /preload and /cache to lvm. Those two partitions are disposable, so even if anything goes wrong, not much is lost. While it is possible to move /system and /data to lvm as well, the list of potential problems grows much bigger than those mentioned above and the if something goes wrong, **you'll loose all data that's on lvm**. 
+
+You have been warned...
+
 
 ## HELP!!!
 

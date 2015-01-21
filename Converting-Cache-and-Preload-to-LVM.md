@@ -8,14 +8,17 @@ LVM in terms of Android is an advanced feature. In terms of custom roms it's an 
 
 ## HELP!!!
 
-HELP! I did as you said I should not do and it's not booting! And it ate mmy cat!!!
+HELP! I did as you said I should not do and it's not booting! And it ate my cat!!!
 
 I can't help you fix it because there are many things that can go wrong (see warning above). But reverting all the changes is easy:
 
 1. Reboot into recovery (ignore any errors) and login with adb
 2. ensure that /efs is mounted by typing `mount` or `df`. if not, mount it `mount -t ext4 /dev/block/mmcblk00p7 /efs`
 3. Remove lvm.cpio.gz and fstab.samsungjanice `rm -f /efs/common/lvm.cpio.gz /efs/common/overlay/fstab.samsungjanice`
-4. Recreate /cache filesystem `mkfs.ext4 /dev/block/mmcblk0p TODO
+4. Recreate /cache filesystem `mkfs.ext4 /dev/block/mmcblk0p4`
+5. Recreate /preload filesystem `mkfs.ext4 /dev/block/mmcblk0p9`
+
+There's nothing we can do for the cat though... get another...
 
 # Converting /preload and /cache to lvm
 

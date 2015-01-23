@@ -96,15 +96,17 @@ Create volume group
 vgcreate -s 16M vg00 /dev/block/mmcblk0p4 /dev/block/mmcblk0p9
 ```
 
-Create logical volume for cache (400M should be fine for a start) and ext4 filesystem on it (attention - lines below are long and don't wrap on github, but if you copy/paste them, you'll be fine)
+Create logical volume for cache and ext4 filesystem on it (attention - lines below are long and don't wrap on github, but if you copy/paste them, you'll be fine)
 
 
-	lvcreate -L 400M -n cache vg00
+	lvcreate -l 100%FREE -n cache vg00
 	mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg01/cache
 	tune2fs -c 0 -i 0 -o nobarrier,discard /dev/vg00/cache
 	mount -t ext4 /dev/vg00/cache /cache
 
-And that's it - your /cache partition can now be up to 600M in size. Read about lvm to know how to resize it. This kernel doesn't support  ext4 online resize yet, so you need to `umount /cache` before calling resize2fs
+If you want /cache to occupy less than all available space, replace 100 with a smaller number, or replace entire `-l 100%FREE` part with size specification similar to `-L 400M` (for a 400MB volume) - mind the capital "L" instead of small "L".
+
+And that's it - your /cache partition can now be up to 600M (or so...) in size. Read about lvm to know how to resize it. This kernel doesn't support ext4 online resize yet, so you need to `umount /cache` before calling resize2fs.
 
 ## Moving dalvik-cache to /cache
 

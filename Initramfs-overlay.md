@@ -16,14 +16,14 @@ But in plain english it goes like this:
 9. copy all files from /efs/common/overlay to / with overwrite
 10. restore init.rc (this is failsafe preventing bad init.rc in common from disabling both boot and recovery)
 11. copy all files from /efs/boot/overlay (or /efs/recovery/overlay) to / with overwrite
-12. check for /stage1/extra.sh file and run it if it exists (it can be placed there using overlays) FIXME: I think it should be run after loading all the modules...
-13. prepend this to init.rc:
+12. prepend this to init.rc:
     ```
     import /init.kernel.rc
     import /init.overlay.rc
     import /init.extra.rc
     ```
-14. load all modules from /modules (they can be placed there using overlay)
+13. load all modules from /modules (they can be placed there using overlay)
+14. check for /stage1/extra.sh file and run it if it exists (it can be placed there using overlays)
 15. remove /stage1, /modules and run /init
 
 ## init.*.rc

@@ -12,19 +12,25 @@ But in plain english it goes like this:
 5. extract all archives found in /efs/common/ to / with overwrite
 6. restore init.rc (this is failsafe preventing bad init.rc in common from disabling both boot and recovery)
 7. extract all archives found in /efs/boot (or /efs/recovery) to / with overwrite
-8. save init.rc (it could be changed in #7
+8. save init.rc (it could be changed in #7)
 9. copy all files from /efs/common/overlay to / with overwrite
 10. restore init.rc (this is failsafe preventing bad init.rc in common from disabling both boot and recovery)
 11. copy all files from /efs/boot/overlay (or /efs/recovery/overlay) to / with overwrite
-12. check for /stage1/extra.sh file and run it if it exists (it can be placed there using overlays)
+12. check for /stage1/extra.sh file and run it if it exists (it can be placed there using overlays) FIXME: I think it should be run after loading all the modules...
 13. prepend this to init.rc:
     ```
     import /init.kernel.rc
     import /init.overlay.rc
     import /init.extra.rc
     ```
-14. load all modules from /modules (they can be placed there using overlay
-15. remove /stage1, /modues and run /init
+14. load all modules from /modules (they can be placed there using overlay)
+15. remove /stage1, /modules and run /init
+
+## init.*.rc
+
+When extracting package named PACKAGE.ext1.ext2 (like lvm.cpio.gz) it'll look for init.PACKAGE.rc (like init.lvm.rc) in that archive and if it finds one, it'll add a command to import it from /init.ovarlay.rc
+
+You can also include init.extra.rc in one of overlay directories and  it'll be imported as well. This one is to avoid touching existing .rc files if you only want to add things, not change them.
 
 ## Modifying initramfs
 
@@ -62,4 +68,11 @@ To test things, try it first with /preload. If something fails, just delete /efs
 
 ## LVM
 TODO
+
+# Supported archive and compression types
+
+Both cpio and tar archives are supported. Supported compression methods are: gzip (.gz), bzip2 (.bz, .bz2, .bzip2), xz (.xz)
+
+The file name should contain archive and compressor extensions separately: .cpio.gz, .tar.xz, etc. One exception from this is .tgz
+
 

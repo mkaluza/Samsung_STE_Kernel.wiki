@@ -67,7 +67,8 @@ To make it work with this kernel you need to do two things:
 To test things, try it first with /preload. If something fails, just delete /efs/common/overlay/fstab.samsungjanice and the system should boot. 
 
 ## LVM
-TODO
+
+See [ Converting /cache and /preload into bigger /cache and moving dalvik-cache ](Converting-Cache-and-Preload-to-LVM)
 
 # Supported archive and compression types
 

@@ -122,7 +122,7 @@ chown system.system /cache/dalvik-cache
 chmod 771 /cache/dalvik-cache
 ```
 
-Now append the following line to your **/efs/common/overlay/fstab.samsungjanice**:
+Now append (at the end!) the following line to your **/efs/common/overlay/fstab.samsungjanice**:
 
 ```
 /cache/dalvik-cache    /data/dalvik-cache    none   bind   defaults

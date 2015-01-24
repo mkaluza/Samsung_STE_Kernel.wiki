@@ -100,7 +100,7 @@ Create logical volume for cache and ext4 filesystem on it (attention - lines bel
 
 
 	lvcreate -l 100%FREE -n cache vg00
-	mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg01/cache
+	mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg00/cache
 	tune2fs -c 0 -i 0 -o nobarrier,discard /dev/vg00/cache
 	mount -t ext4 /dev/vg00/cache /cache
 
@@ -135,7 +135,7 @@ TODO
 ~ # unzip /tmp/e2fsprogs-android-static-1.42.8-all.zip -d /tmp/
 ~ # mv /tmp/e2fsprogs-android-static-1.42.8/* /sbin/
 
-~ # mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg01/cache
+~ # mke2fs -t ext4 -L cache -i $((32*1024)) -b 4096 -E stride=1024,stripe_width=1024,resize=$((7500*1024/4)) -m 0 -O sparse_super,filetype,dir_index,ext_attr,has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize /dev/vg00/cache
 mke2fs 1.42.8 (20-Jun-2013)
 Discarding device blocks: done
 Filesystem label=cache

@@ -108,11 +108,53 @@ If you want /cache to occupy less than all available space, replace 100 with a s
 
 And that's it - your /cache partition can now be up to 600M (or so...) in size. Read about lvm to know how to resize it. This kernel doesn't support ext4 online resize yet, so you need to `umount /cache` before calling resize2fs.
 
+Reboot.
+
 ## Moving dalvik-cache to /cache
 
 Having an empty 600M partition is almost equally useless as having two empty 300M partitions, so let's make some use of it.
 
-TODO
+Ensure that target directory exists:
+
+```
+mkdir /cache/dalvik-cache
+chown system.system /cache/dalvik-cache
+chmod 771 /cache/dalvik-cache
+```
+
+Now append the following line to your **/efs/common/overlay/fstab.samsungjanice**:
+
+```
+/cache/dalvik-cache    /data/dalvik-cache    none   bind   defaults
+```
+
+And reboot - you should now see android rebuilding dalvik cache.
+
+When system boots, type `mount | grep dalvik`. You should see something similar to this:
+
+```
+/dev/vg00/cache /data/dalvik-cache ext4 rw,nosuid,nodev,noatime,user_xattr,barrier=1,journal_async_commit,stripe=1024,data=writeback,discard 0 0 
+```
+
+### Cleaning up
+
+But there's an old dalvik-cache directory which is now covered by bind, but it's still using space. To get to it, we do another bind (only now it'll be temporary):
+
+```
+mkdir -p /data/local/mnt
+mount -o bind /data /data/local/mnt
+cd /data/local/mnt/dalvik-cache
+```
+
+Once you verify that those two directories are different (do `df .` in this and in /data/dalvik-cache - it should report different values), you can do
+
+```
+df /data
+rm -f /data/local/mnt/dalvik-cache/*
+umount /data/local/mnt/
+df /data
+```
+
 
 ### Transcript
 

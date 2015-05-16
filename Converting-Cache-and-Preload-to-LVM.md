@@ -93,7 +93,7 @@ pvcreate /dev/block/mmcblk0p9
 Create volume group
 
 ```
-vgcreate -s 16M vg00 /dev/block/mmcblk0p4 /dev/block/mmcblk0p9
+vgcreate -s 4M vg00 /dev/block/mmcblk0p4 /dev/block/mmcblk0p9
 ```
 
 Create logical volume for cache and ext4 filesystem on it (attention - lines below are long and don't wrap on github, but if you copy/paste them, you'll be fine)
@@ -162,7 +162,7 @@ df /data
 ~ # pvcreate /dev/block/mmcblk0p9
   Physical volume "/dev/block/mmcblk0p9" successfully created
 
-~ # vgcreate -s 16M vg00 /dev/block/mmcblk0p9
+~ # vgcreate -s 4M vg00 /dev/block/mmcblk0p9
   Volume group "vg00" successfully created
 
 ~ # mkdir /mnt/cache
